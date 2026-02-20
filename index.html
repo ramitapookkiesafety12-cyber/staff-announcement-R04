@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .card-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #e6fffa 100%);
+        }
+        .schedule-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .loading-spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #0d9488;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <!-- Flashcard Container -->
+    <div id="flashcard" class="max-w-md w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-teal-100 card-gradient">
+        
+        <!-- Header Section -->
+        <div class="bg-teal-600 p-6 text-white text-center relative">
+            <div class="absolute top-4 left-4 opacity-20">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </div>
+            <h1 class="text-2xl font-600 mb-1">ประกาศแจ้งพนักงาน</h1>
+            <p class="text-teal-100 text-sm">การย้ายห้องพยาบาลและตารางเวรพยาบาล</p>
+        </div>
+
+        <div class="p-6 space-y-6">
+            
+            <!-- Location Section -->
+            <div class="flex items-start space-x-4">
+                <div class="bg-teal-100 p-3 rounded-2xl text-teal-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                    <h2 class="text-teal-800 font-600 text-lg">สถานที่ใหม่</h2>
+                    <p class="text-gray-600 text-sm">ย้ายจาก บจก. พิราป เมดิคอล ไปยัง</p>
+                    <p class="text-teal-700 font-600 text-xl">คลินิก APL</p>
+                    <p class="text-gray-500 text-xs italic mt-1 font-light">*(อาคารติดกับออฟฟิศพิราป)</p>
+                </div>
+            </div>
+
+            <hr class="border-teal-50">
+
+            <!-- Schedule Section -->
+            <div>
+                <div class="flex items-center space-x-2 mb-4 text-teal-800">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                    <h2 class="font-600">ตารางปฏิบัติหน้าที่ (08.00 - 17.00 น.)</h2>
+                </div>
+
+                <div class="grid grid-cols-1 gap-3">
+                    <!-- Schedule 1 -->
+                    <div class="bg-white p-4 rounded-2xl schedule-shadow border-l-4 border-teal-500 flex justify-between items-center">
+                        <div>
+                            <p class="text-teal-600 font-600 text-sm">จันทร์ | พุธ | ศุกร์</p>
+                            <p class="text-gray-800 font-medium">คลินิก APL</p>
+                            <p class="text-gray-500 text-xs mt-1">เวลา 08.00 - 17.00 น.</p>
+                        </div>
+                    </div>
+
+                    <!-- Schedule 2 -->
+                    <div class="bg-white p-4 rounded-2xl schedule-shadow border-l-4 border-orange-400 flex justify-between items-center">
+                        <div>
+                            <p class="text-orange-600 font-600 text-sm">อังคาร | พฤหัสบดี | เสาร์</p>
+                            <p class="text-gray-800 font-medium">บริษัท เอ็ม.อี.เมดิเทค</p>
+                            <p class="text-gray-500 text-xs mt-1">เวลา 08.00 - 17.00 น.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gemini AI Features Section -->
+            <div class="bg-white p-5 rounded-2xl border border-teal-200 shadow-sm space-y-4">
+                <div class="flex items-center space-x-2 text-teal-800">
+                    <span class="text-lg">✨</span>
+                    <h2 class="font-600">ผู้ช่วยสุขภาพอัจฉริยะ (Gemini AI)</h2>
+                </div>
+                
+                <p class="text-xs text-gray-500">สอบถามข้อมูลสุขภาพเบื้องต้น:</p>
+                
+                <div class="space-y-2">
+                    <button id="btn-tip" onclick="generateHealthTip()" class="w-full bg-teal-50 hover:bg-teal-100 text-teal-700 py-2 rounded-xl text-sm font-medium transition flex items-center justify-center gap-2">
+                        รับเคล็ดลับสุขภาพวันนี้ ✨
+                    </button>
+                    
+                    <div class="relative">
+                        <input id="user-query" type="text" placeholder="พิมพ์คำถามสุขภาพที่นี่..." class="w-full pl-4 pr-12 py-2 text-sm border border-teal-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 bg-gray-50">
+                        <button onclick="askHealthQuestion()" class="absolute right-2 top-1/2 -translate-y-1/2 text-teal-600 hover:text-teal-800">
+                            ✨
+                        </button>
+                    </div>
+                </div>
+
+                <!-- AI Response Display -->
+                <div id="ai-response-container" class="hidden animate-fade-in">
+                    <div id="ai-loading" class="hidden flex items-center justify-center py-4">
+                        <div class="loading-spinner mr-2"></div>
+                        <span class="text-xs text-teal-600">Gemini กำลังประมวลผล...</span>
+                    </div>
+                    <div id="ai-text" class="text-sm text-gray-700 bg-teal-50 p-4 rounded-xl border border-teal-100 leading-relaxed overflow-y-auto max-h-40">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Message -->
+            <div class="bg-teal-50 p-4 rounded-xl text-center">
+                <p class="text-teal-700 text-[10px] font-light italic">โปรดตรวจสอบวันและเวลาให้ถูกต้องก่อนเข้ารับบริการ</p>
+            </div>
+        </div>
+
+        <!-- Branding Bottom -->
+        <div class="bg-gray-50 py-3 text-center">
+            <span class="text-[10px] text-gray-400 tracking-widest uppercase">ฝ่ายทรัพยากรบุคคล / ทีมพยาบาลวิชาชีพ</span>
+        </div>
+    </div>
+
+    <script>
+        // ระบุ API Key ที่ถูกต้องสำหรับการใช้งานบน GitHub Pages
+        const apiKey = "AIzaSyAebCj5jKfQaGfMoGmSfDAVNDTWTF5C8SE"; 
+        
+        const modelName = "gemini-2.5-flash-preview-09-2025";
+        
+        async function fetchGemini(prompt, systemInstruction = "") {
+            if (!apiKey || apiKey === "") {
+                throw new Error("MISSING_API_KEY");
+            }
+
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: systemInstruction }] }
+            };
+
+            let retries = 5;
+            let delay = 1000;
+
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                    
+                    const data = await response.json();
+                    return data.candidates?.[0]?.content?.parts?.[0]?.text || "ขออภัย ไม่พบคำตอบในขณะนี้";
+                } catch (error) {
+                    if (i === retries - 1) throw error;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        async function generateHealthTip() {
+            showLoading(true);
+            const systemPrompt = "คุณคือพยาบาลผู้เชี่ยวชาญ ให้เคล็ดลับสุขภาพสั้นๆ 1 ข้อสำหรับพนักงานที่ทำงานในออฟฟิศหรือโรงงาน เป็นภาษาไทยที่สุภาพและกระชับ";
+            const userPrompt = "ขอเคล็ดลับสุขภาพประจำวัน 1 ข้อ";
+            
+            try {
+                const result = await fetchGemini(userPrompt, systemPrompt);
+                displayResult(result);
+            } catch (error) {
+                if (error.message === "MISSING_API_KEY") {
+                    displayResult("❌ ยังไม่ได้ตั้งค่า API Key");
+                } else {
+                    displayResult("ขออภัย เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาลองใหม่ภายหลัง");
+                }
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        async function askHealthQuestion() {
+            const query = document.getElementById('user-query').value.trim();
+            if (!query) return;
+
+            showLoading(true);
+            const systemPrompt = "คุณคือพยาบาลประจำคลินิก APL และ เอ็ม.อี.เมดิเทค ให้คำแนะนำสุขภาพเบื้องต้นแก่พนักงานอย่างสุภาพ หากมีอาการรุนแรงให้แนะนำให้ไปพบแพทย์หรือรอพบพยาบาลตามตารางเวลา 08.00-17.00 น. ที่คลินิก APL (จันทร์/พุธ/ศุกร์) หรือ เอ็ม.อี.เมดิเทค (อังคาร/พฤหัสบดี/เสาร์)";
+            
+            try {
+                const result = await fetchGemini(query, systemPrompt);
+                displayResult(result);
+            } catch (error) {
+                if (error.message === "MISSING_API_KEY") {
+                    displayResult("❌ ยังไม่ได้ตั้งค่า API Key");
+                } else {
+                    displayResult("ขออภัย เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาลองใหม่ภายหลัง");
+                }
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        function showLoading(isLoading) {
+            const container = document.getElementById('ai-response-container');
+            const loading = document.getElementById('ai-loading');
+            const textDiv = document.getElementById('ai-text');
+            
+            container.classList.remove('hidden');
+            if (isLoading) {
+                loading.classList.remove('hidden');
+                textDiv.classList.add('hidden');
+            } else {
+                loading.classList.add('hidden');
+                textDiv.classList.remove('hidden');
+            }
+        }
+
+        function displayResult(text) {
+            const textDiv = document.getElementById('ai-text');
+            textDiv.innerText = text;
+        }
+    </script>
+</body>
+</html>
